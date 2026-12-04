@@ -1,5 +1,7 @@
 # Resident Evil 1 Save Converter
 
+[Open the live converter](https://mdawec.github.io/re1-save-converter/)
+
 Open `docs/index.html` in a browser to convert saves locally. The converter detects the input format from the file contents and selects the corresponding direction. A PS1 card lists each matching save separately. PC saves can be exported as a new raw memory card or an individual MCS file for an existing card.
 
 ## Compatibility

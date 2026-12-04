@@ -7,6 +7,7 @@ const status = byId("status");
 const options = byId("options");
 const edition = byId("edition");
 const slots = byId("saves");
+const downloadAll = byId("download-all");
 const directionRadios = [...document.querySelectorAll('input[name="direction"]')];
 
 let detected = null;
@@ -18,8 +19,8 @@ function report(message, error = false) {
   status.classList.toggle("error", error);
 }
 
-function download(result) {
-  const blob = new Blob([result.bytes], { type: "application/octet-stream" });
+function download(result, type = "application/octet-stream") {
+  const blob = new Blob([result.bytes], { type });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -35,6 +36,8 @@ function render() {
   options.hidden = !detected;
   byId("ps-options").hidden = direction !== "pc";
   slots.replaceChildren();
+  downloadAll.hidden = true;
+  downloadAll.onclick = null;
   if (!detected) return;
   if (detected.platform !== direction) {
     const recommended = detected.platform === "ps1" ? "PS1 to PC" : "PC to PS1";
@@ -42,6 +45,7 @@ function render() {
     return;
   }
   report(detected.format + " detected · " + detected.saves.length + (detected.saves.length === 1 ? " save" : " saves"));
+  const results = [];
   detected.saves.forEach((save, index) => {
     const row = document.createElement("li");
     const info = document.createElement("div");
@@ -60,6 +64,7 @@ function render() {
       button.textContent = "Download " + format;
       button.setAttribute("aria-label", button.textContent + " for " + name.textContent);
       button.addEventListener("click", () => download(result));
+      results.push(result);
       row.append(info, button);
     } catch (error) {
       const reason = document.createElement("p");
@@ -70,6 +75,15 @@ function render() {
     }
     slots.append(row);
   });
+  if (detected.saves.length > 1 && results.length > 0) {
+    downloadAll.textContent = results.length === detected.saves.length
+      ? "Download all (ZIP)" : "Download available saves (ZIP)";
+    downloadAll.onclick = () => download({
+      bytes: createSaveZip(results),
+      filename: "RE1-PC-saves.zip",
+    }, "application/zip");
+    downloadAll.hidden = false;
+  }
 }
 
 async function load(file) {

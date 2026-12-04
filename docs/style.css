@@ -57,6 +57,7 @@ button:hover, ::file-selector-button:hover { background: var(--focus); }
 #status { margin-top: 1rem; }
 .error, #status.error { color: #ffae9f; }
 .settings { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .85rem; margin: 1rem 0; }
+#download-all { margin-inline-start: auto; }
 #ps-options { display: contents; }
 .settings label { display: grid; gap: .3rem; max-width: 100%; font-size: .9rem; font-weight: 650; }
 select { font: inherit; color: var(--ink); background: #181517; border: 1px solid var(--line); padding: .55rem .5rem; max-width: 100%; }

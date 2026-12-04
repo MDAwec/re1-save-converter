@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert Resident Evil 1 saves between PlayStation and PC in your browser.">
+  <title>Resident Evil 1 Save Converter</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="converter.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="series">RESIDENT EVIL 1</p>
+      <h1>Save Converter</h1>
+      <p>Move your progress between PlayStation and PC.</p>
+    </header>
+
+    <section class="panel" aria-label="Save conversion">
+      <fieldset class="directions">
+        <legend>Conversion direction</legend>
+        <label><input type="radio" name="direction" value="ps1" checked><span>PS1 to PC</span></label>
+        <label><input type="radio" name="direction" value="pc"><span>PC to PS1</span></label>
+      </fieldset>
+
+      <div id="drop" class="drop">
+        <label for="file">Choose a save file</label>
+        <input id="file" type="file" aria-describedby="formats">
+        <p id="formats">Or drop a PS1 memory card, .mcs, or PC .dat here.</p>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <div id="options" hidden>
+        <div class="settings">
+          <label for="edition">PC format
+            <select id="edition">
+              <option value="classic">Classic PC (timestamped .dat)</option>
+              <option value="dc">PC decompilation (Director’s Cut mode)</option>
+            </select>
+          </label>
+          <div id="ps-options" hidden>
+            <label for="container">PS1 output
+              <select id="container">
+                <option value="mcd">New memory card (.mcd)</option>
+                <option value="mcs">Single save (.mcs)</option>
+              </select>
+            </label>
+            <label for="slot">PS1 save slot
+              <select id="slot">
+                <option value="0">Slot 1</option>
+                <option value="1">Slot 2</option>
+                <option value="2">Slot 3</option>
+                <option value="3">Slot 4</option>
+                <option value="4">Slot 5</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <ul class="saves" id="saves" aria-label="Detected saves"></ul>
+      </div>
+    </section>
+
+    <details>
+      <summary>Supported editions and save locations</summary>
+      <p>PlayStation saves must come from the US Director’s Cut (SLUS-00551). Raw 128 KiB cards can contain saves from other games. Only matching Resident Evil slots appear in the list.</p>
+      <p>Classic PC uses the timestamped .dat naming from Classic REbirth. Place the downloads in the configured save folder, usually <code>savedata</code>. For an original PC installation that uses numbered slots, rename the file to an unused <code>savedatN.dat</code> in its save folder.</p>
+      <p>Training and Advanced saves require the Resident Evil PC decompilation running in Director’s Cut mode. Use its save folder and an unused <code>savedatN.dat</code> slot.</p>
+      <p>For PlayStation, mount the new .mcd as a memory card or import the .mcs into an existing card with a memory-card manager.</p>
+    </details>
+    <footer>Files stay on your device.</footer>
+  </main>
+</body>
+</html>

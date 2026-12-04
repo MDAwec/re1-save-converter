@@ -13,10 +13,6 @@ Open `docs/index.html` in a browser to convert saves locally. The converter dete
 
 The included checks compare each exported MCS with its memory-card entry, exercise both directions with the supplied samples, and check error handling. Run `node tests/samples.cjs` with the supplied `RE1 Saves` directory alongside this project. The samples and converted files are kept outside the web root. The checks verify file structure and preserved state. Loading the resulting files in game still needs verification.
 
-## GitHub Pages
-
-Publish this repository from the `main` branch and select `/docs` in **Settings → Pages → Deploy from a branch**. The site has no build step or runtime dependencies. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
-
 ## Format references
 
 - [Director’s Cut memory card save routines](https://github.com/ThePerfectVale/Resident-Evil-Directors-Cut-Dualshock-Decompilation/blob/main/dualshock/src/main/memcard.c)
